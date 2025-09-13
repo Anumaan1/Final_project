@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Your Cart</h2>
+
+    <ul>
+        {% for item in items %}
+        <li>
+            {{ item.name }} x {{ cart[item.id|string] }}
+            = ₹{{ item.price * cart[item.id|string] }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total: ₹{{ total }}</h3>
+    <a href="/place_order"><button>Place Order</button></a>
+    <br><br>
+    <a href="/menu">Back to Menu</a>
+</body>
+</html>
